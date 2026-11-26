@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>Anchieta GeoPin — Câmera RA</title>
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- Bibliotecas: A-Frame 1.6.0 (WebGL/three.js) e AR.js 3.4.8 (RA por localização) -->
+  <script src="vendor/aframe-v1.6.0.min.js"></script>
+  <!-- ar-threex-location-only define o objeto global THREEx, que o componente
+       arjs-device-orientation-controls usa mas o build A-Frame não exporta -->
+  <script src="vendor/ar-threex-location-only.js"></script>
+  <script src="vendor/aframe-ar-new-location-only.js"></script>
+
+  <!-- Código do projeto -->
+  <script src="js/pontos.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/componentes/avisos.js"></script>
+  <script src="js/componentes/bussola-corrigida.js"></script>
+  <script src="js/componentes/pino-predio.js"></script>
+</head>
+<body class="tela-ra">
+
+  <a-scene
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false"
+    renderer="antialias: true; alpha: true; logarithmicDepthBuffer: true">
+    <a-assets>
+      <a-asset-item id="modelo-pino" src="modelos/map_pin.glb"></a-asset-item>
+    </a-assets>
+    <a-entity light="type: ambient; color: #ffffff; intensity: 0.9"></a-entity>
+    <a-entity light="type: directional; color: #ffffff; intensity: 0.9" position="2 4 3"></a-entity>
+  </a-scene>
+
+  <!-- Tela inicial: o toque em "Começar" libera a bússola no iPhone -->
+  <section id="inicio" class="inicio-ra">
+    <div class="inicio-caixa">
+      <p class="sobretitulo">Anchieta GeoPin</p>
+      <h1 id="inicio-titulo">Câmera de realidade aumentada</h1>
+      <p id="inicio-texto">O app vai pedir acesso à <strong>câmera</strong>, à <strong>localização</strong> e, no iPhone, aos <strong>sensores de movimento</strong>. Segure o celular em pé e gire devagar.</p>
+      <p id="inicio-aviso" class="inicio-aviso" hidden>Você está num computador: sem GPS e bússola de verdade, os pinos não aparecem no lugar certo. Para testar daqui, volte e use o <a href="index.html#simular">modo simulado</a>.</p>
+      <button id="btn-comecar" class="botao botao-primario">Começar</button>
+      <a class="link-voltar" href="index.html">Voltar</a>
+    </div>
+  </section>
+
+  <!-- Painel sobre a câmera -->
+  <div id="painel" class="painel" hidden>
+    <header class="painel-topo">
+      <a class="botao-icone" href="index.html" aria-label="Voltar">←</a>
+      <div id="fita" class="fita" aria-hidden="true"><span class="fita-centro"></span></div>
+      <button id="btn-ajustes" class="botao-icone" aria-label="Ajustes">⚙</button>
+    </header>
+    <div class="painel-selos"><span id="status-gps" class="selo">Procurando GPS…</span></div>
+
+    <div class="mira" aria-hidden="true"></div>
+
+    <footer id="cartao" class="cartao">
+      <strong id="cartao-titulo">Aguardando posição…</strong>
+      <span id="cartao-detalhe">Em lugar aberto o GPS leva poucos segundos.</span>
+    </footer>
+
+    <aside id="ajustes" class="ajustes" hidden>
+      <h2>Ajustes</h2>
+      <div id="bloco-bussola">
+        <label for="ajuste-bussola">Ajuste fino da bússola: <output id="ajuste-valor">0°</output></label>
+        <input id="ajuste-bussola" type="range" min="-30" max="30" step="1" value="0">
+        <p class="dica">Se os pinos aparecem ao lado dos prédios, arraste: para a direita move os pinos para a direita. Fica salvo neste celular.</p>
+        <button id="btn-zerar" class="botao botao-secundario">Zerar ajuste</button>
+      </div>
+      <p class="dica">Dica: longe de carros, grades e postes a bússola erra menos. Se ela parecer perdida, mexa o celular desenhando um “8” no ar.</p>
+      <button id="btn-fechar-ajustes" class="botao botao-primario">Fechar</button>
+    </aside>
+  </div>
+
+  <script src="js/ra.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "urlApp": "https://anchieta-geopin.netlify.app",
+  "integrantes": [
+    {"nome": "Integrante 1", "ra": ""},
+    {"nome": "Integrante 2", "ra": ""},
+    {"nome": "Integrante 3", "ra": ""},
+    {"nome": "Integrante 4", "ra": ""}
+  ],
+  "testeCampo": ""
+}

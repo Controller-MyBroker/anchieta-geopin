@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>Anchieta GeoPin — RA markerless no campus</title>
+  <meta name="description" content="App de realidade aumentada sem marcador que mostra os prédios do campus Pedro C. Fornari (Anchieta, Jundiaí) com um pino 3D e o nome acima.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="tela-inicio">
+
+  <header class="topo">
+    <div class="marca">
+      <img src="img/icone.svg" alt="" width="34" height="34">
+      <span>Anchieta <b>GeoPin</b></span>
+    </div>
+    <nav class="topo-links">
+      <a href="#mapa">Mapa</a>
+      <a href="#como">Como funciona</a>
+      <a href="#projeto">Projeto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="abertura">
+      <p class="sobretitulo">Mundos Virtuais e Realidade Aumentada · Atividade 03</p>
+      <h1>Aponte o celular.<br>Os prédios do campus <span class="destaque">se identificam</span>.</h1>
+      <p class="abertura-texto">Realidade aumentada <strong>markerless</strong>: sem QR code e sem marcador impresso. O app usa o GPS e a bússola do celular para colocar um pino 3D sobre cada prédio do campus Pedro C. Fornari, com o nome logo acima.</p>
+      <div class="abertura-botoes">
+        <a class="botao botao-primario" href="ra.html">Abrir câmera RA</a>
+        <a class="botao botao-secundario" href="#simular">Testar sem estar no campus</a>
+      </div>
+      <p class="abertura-nota">Funciona no navegador do celular (Chrome no Android, Safari no iPhone), sem instalar nada.</p>
+    </section>
+
+    <section id="mapa" class="secao">
+      <h2>Os 6 pontos mapeados</h2>
+      <p>Prédios 1 a 4, Prédio Administrativo e Anfiteatro. Coordenadas tiradas dos contornos dos prédios no OpenStreetMap. O par mais próximo (<span id="menor-par"></span>) fica a <strong id="menor-dist"></strong> um do outro, acima dos 50 m pedidos.</p>
+      <div class="mapa-bloco">
+        <div id="mapa-campus" class="mapa" role="application" aria-label="Mapa do campus com os 6 pontos"></div>
+        <ol id="lista-pontos" class="lista-pontos"></ol>
+      </div>
+
+      <div id="simular" class="simular">
+        <h3>Modo simulado</h3>
+        <p>Toque no mapa para escolher onde você “estaria” no campus e abra a câmera simulada. Sem vídeo e sem GPS: dá para conferir as direções e os nomes de qualquer lugar.</p>
+        <p class="simular-ponto">Ponto escolhido: <span id="sim-coord">acesso ao Anfiteatro (padrão)</span></p>
+        <a id="btn-simular" class="botao botao-primario" href="ra.html?sim=1">Abrir modo simulado</a>
+      </div>
+
+      <details class="tabela-dist">
+        <summary>Distâncias entre os pontos (m)</summary>
+        <div class="tabela-rolagem"><table id="tabela-dist"></table></div>
+      </details>
+    </section>
+
+    <section id="como" class="secao">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li><b>Onde você está.</b> O GPS do celular dá latitude e longitude. A biblioteca AR.js transforma isso em metros num mapa 3D.</li>
+        <li><b>Para onde você aponta.</b> A bússola e o giroscópio giram a câmera virtual junto com o celular. Corrigimos os 21,9° entre o norte magnético e o verdadeiro em Jundiaí.</li>
+        <li><b>Onde ficam os prédios.</b> Cada prédio vira um ponto no mesmo mapa 3D. A altura do pino considera o relevo: o Prédio 4 fica uns 50 m acima do Anfiteatro.</li>
+        <li><b>Desenho por cima do vídeo.</b> O A-Frame desenha o pino (o modelo fornecido pelo professor) e o nome sobre a imagem da câmera traseira.</li>
+      </ol>
+    </section>
+
+    <section id="projeto" class="secao">
+      <h2>Projeto</h2>
+      <div class="projeto-grade">
+        <div>
+          <h3>Equipe</h3>
+          <ul id="equipe" class="equipe">
+            <li>Integrante 1</li>
+            <li>Integrante 2</li>
+            <li>Integrante 3</li>
+            <li>Integrante 4</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Arquivos</h3>
+          <ul class="arquivos">
+            <li><a href="documentacao.pdf">Documentação (PDF)</a></li>
+            <li><a href="anchieta-geopin-projeto.zip">Projeto completo (.zip)</a></li>
+          </ul>
+          <h3>Tecnologias</h3>
+          <p>A-Frame 1.6 · AR.js 3.4.8 (location-based) · Leaflet · OpenStreetMap · Open-Meteo · WMM2025</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Centro Universitário Padre Anchieta · Campus Pedro C. Fornari, Jundiaí · 2026<br>
+    Dados de mapa © colaboradores do OpenStreetMap (ODbL)
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/pontos.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

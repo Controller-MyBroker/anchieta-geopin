@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Anchieta GeoPin — Documentação do projeto</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  @page :first { margin: 0; }
+  :root { --tinta:#111827; --lima:#c6f655; --verm:#d7263d; --cinza:#6b7280; --linha:#d6d3c4; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: var(--tinta); margin: 0; }
+  h1, h2, h3 { line-height: 1.2; break-after: avoid; }
+  h2 { font-size: 17pt; margin: 0 0 10pt; padding-top: 2pt; border-bottom: 2pt solid var(--tinta); padding-bottom: 4pt; }
+  h2 .num { color: var(--verm); margin-right: 6pt; }
+  h3 { font-size: 12.5pt; margin: 16pt 0 6pt; }
+  p { margin: 0 0 8pt; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  .secao { break-before: page; }
+  code, pre, .mono { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 9pt; }
+  code { background: #f1f0ea; padding: 0 3pt; border-radius: 3pt; }
+  pre { background: #111827; color: #e5e7eb; padding: 9pt 11pt; border-radius: 6pt; white-space: pre-wrap; break-inside: avoid; margin: 0 0 10pt; line-height: 1.4; }
+  pre .c { color: #9ca3af; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 12pt; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 0.75pt solid var(--linha); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f1f0ea; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  figure { margin: 6pt 0 14pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 0.75pt solid var(--linha); border-radius: 4pt; }
+  figcaption { font-size: 9.5pt; color: var(--cinza); margin-top: 4pt; }
+  .lado { display: flex; gap: 10pt; justify-content: center; align-items: flex-start; }
+  .lado figure { flex: 1; margin: 0; }
+  .lado img { max-height: 105mm; }
+  .formula { text-align: center; font-family: "DejaVu Serif", Georgia, serif; font-size: 11.5pt; margin: 6pt 0 10pt; }
+  .nota { border-left: 3pt solid var(--verm); background: #fbf3f4; padding: 6pt 10pt; margin: 0 0 10pt; font-size: 10pt; break-inside: avoid; }
+  .ok { border-left-color: #4d7c0f; background: #f4fbe6; }
+
+  /* Capa */
+  .capa { height: 297mm; padding: 26mm 22mm; background: var(--tinta); color: #fff; display: flex; flex-direction: column; }
+  .capa .disc { color: var(--lima); text-transform: uppercase; letter-spacing: 1.5pt; font-size: 10pt; font-weight: 700; }
+  .capa h1 { font-size: 40pt; margin: 14pt 0 6pt; letter-spacing: -1pt; }
+  .capa h1 b { color: var(--lima); }
+  .capa .sub { font-size: 15pt; color: #d1d5db; max-width: 140mm; }
+  .capa .pino { margin: 22mm 0 0; }
+  .capa .meio { flex: 1; }
+  .capa table { color: #fff; font-size: 11pt; width: auto; }
+  .capa th, .capa td { border: 0; padding: 3pt 14pt 3pt 0; background: none; }
+  .capa th { color: #9ca3af; font-weight: 400; }
+  .capa .equipe td { padding: 2pt 14pt 2pt 0; }
+  .capa a { color: var(--lima); }
+
+  .sumario ol { list-style: none; padding: 0; font-size: 11.5pt; }
+  .sumario li { display: flex; border-bottom: 0.75pt dotted var(--linha); padding: 4pt 0; margin: 0; }
+  .sumario li span:first-child { width: 24pt; color: var(--verm); font-weight: 700; }
+  .arvore { font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<section class="capa">
+  <div class="disc">Mundos Virtuais e Realidade Aumentada · Atividade 03</div>
+  <h1>Anchieta <b>GeoPin</b></h1>
+  <p class="sub">Aplicativo web de realidade aumentada markerless que identifica os prédios do campus Pedro C. Fornari com um pino 3D e o nome acima.</p>
+  <svg class="pino" width="90" height="120" viewBox="0 0 64 86"><path d="M32 2C15.4 2 2 15 2 31.2 2 53 32 84 32 84s30-31 30-52.8C62 15 48.6 2 32 2z" fill="#d7263d"/><circle cx="32" cy="30" r="12" fill="#c6f655"/></svg>
+  <div class="meio"></div>
+  <table>
+    <tr><th>Professor</th><td>Clayton Valdo</td></tr>
+    <tr><th>Instituição</th><td>Centro Universitário Padre Anchieta — Jundiaí/SP</td></tr>
+    <tr><th>Aplicativo</th><td><a href="{{URL_APP}}">{{URL_APP}}</a></td></tr>
+    <tr><th>Data</th><td>{{DATA}}</td></tr>
+  </table>
+  <table class="equipe" style="margin-top:10pt">
+    <tr><th>Equipe</th><td></td></tr>
+    {{EQUIPE_LINHAS}}
+  </table>
+</section>
+
+<!-- ===================== SUMÁRIO ===================== -->
+<section class="sumario" style="padding-top:4pt">
+  <h2>Sumário</h2>
+  <ol>
+    <li><span>1</span><span>Objetivo e requisitos da atividade</span></li>
+    <li><span>2</span><span>Visão geral da solução</span></li>
+    <li><span>3</span><span>Tecnologias utilizadas</span></li>
+    <li><span>4</span><span>Estrutura do projeto</span></li>
+    <li><span>5</span><span>Arquitetura e fluxo de execução</span></li>
+    <li><span>6</span><span>Levantamento dos dados geográficos</span></li>
+    <li><span>7</span><span>O modelo 3D do pino</span></li>
+    <li><span>8</span><span>Algoritmos de posicionamento</span></li>
+    <li><span>9</span><span>Interface do usuário</span></li>
+    <li><span>10</span><span>Testes realizados</span></li>
+    <li><span>11</span><span>Como executar, publicar e atualizar</span></li>
+    <li><span>12</span><span>Limitações e possíveis melhorias</span></li>
+    <li><span>13</span><span>Referências</span></li>
+  </ol>
+</section>
+
+<!-- ===================== 1 ===================== -->
+<section class="secao">
+  <h2><span class="num">1</span>Objetivo e requisitos da atividade</h2>
+  <p>A Atividade 03 pede um aplicativo de <b>Realidade Aumentada Markerless</b>, isto é, que não depende de marcadores impressos (QR codes, imagens-alvo) para saber onde desenhar o conteúdo virtual. O app deve mostrar a localização de cada prédio do campus com o marcador fornecido pelo professor (um pino de mapa em 3D, arquivo <code>map_pin.fbx</code>) e o nome do prédio logo acima. Os pontos são os prédios do mapa do campus mais o anfiteatro, com pelo menos 50 metros entre eles.</p>
+  <p>A tabela abaixo relaciona cada requisito com o que foi feito e onde ele está.</p>
+  <table>
+    <tr><th style="width:36%">Requisito do enunciado</th><th>Como foi atendido</th></tr>
+    <tr><td>A. App com RA markerless mostrando a localização do prédio com o marcador</td><td>App web com AR.js (modo <i>location-based</i>) e A-Frame. A posição vem do GPS e a direção da bússola do celular, sem nenhum marcador físico. O pino é o próprio <code>map_pin.fbx</code>, convertido para glTF (seção 7).</td></tr>
+    <tr><td>A. Nome do prédio logo acima</td><td>Rótulo desenhado acima de cada pino, sempre de frente para a câmera, com o nome e a distância (seção 8.6).</td></tr>
+    <tr><td>B. Pontos: prédios do mapa + anfiteatro</td><td>Prédios 1, 2, 3 e 4, Prédio Administrativo e Anfiteatro (6 pontos).</td></tr>
+    <tr><td>B. Distância mínima de 50 m</td><td>Menor distância entre dois pontos: <b>86,4 m</b> (Prédio 3 – Prédio 4). Verificado automaticamente pelo script de dados (seção 6.4).</td></tr>
+    <tr><td>C.a Vídeo MP4 com explicação e filmagem</td><td>Gravado pelo grupo no campus, seguindo o roteiro do projeto (<code>docs/roteiro-video.md</code>).</td></tr>
+    <tr><td>C.b PDF explicando a estrutura do projeto</td><td>Este documento.</td></tr>
+    <tr><td>C.c HTML com link compartilhado do projeto completo</td><td>Arquivo <code>entrega/Anchieta_GeoPin.html</code>, com links para o app publicado, o projeto completo (.zip) e este PDF.</td></tr>
+  </table>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section class="secao">
+  <h2><span class="num">2</span>Visão geral da solução</h2>
+  <p>O <b>Anchieta GeoPin</b> é uma página web que roda no navegador do celular (Chrome no Android, Safari no iPhone), sem instalação. Ao abrir a câmera, o usuário vê o vídeo da câmera traseira e, por cima dele, um pino vermelho sobre cada prédio do campus, com o nome e a distância. Ao girar o celular, os pinos acompanham os prédios.</p>
+  <p>Na parte de cima da tela fica uma <b>fita de bússola</b>, que mostra os pontos cardeais e a direção de todos os prédios, inclusive os que estão fora do enquadramento. No centro há uma <b>mira</b>: quando um prédio entra nela, o rótulo dele e o cartão inferior ficam verdes, com o nome, a distância e o rumo.</p>
+  <div class="lado">
+    <figure><img src="img/ra-alvo-p3.png"><figcaption>Figura 1 — Prédio 3 na mira (modo simulado).</figcaption></figure>
+    <figure><img src="img/ra-anfiteatro.png"><figcaption>Figura 2 — Anfiteatro, o ponto mais próximo do local de filmagem.</figcaption></figure>
+  </div>
+  <p>Além da câmera real, o app tem um <b>modo simulado</b>: o usuário escolhe um ponto no mapa da página inicial e vê o que veria dali, sobre um céu e um chão quadriculado, sem câmera nem GPS. No computador, olha-se em volta arrastando o mouse. Esse modo serviu para testar o app fora do campus e permite que o professor avalie o funcionamento de qualquer lugar.</p>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section class="secao">
+  <h2><span class="num">3</span>Tecnologias utilizadas</h2>
+  <table>
+    <tr><th style="width:24%">Tecnologia</th><th style="width:15%">Versão</th><th>Papel no projeto</th></tr>
+    <tr><td><b>A-Frame</b></td><td>1.6.0</td><td>Framework de cenas 3D para a web, baseado em three.js (WebGL). A cena é montada com entidades e componentes; criamos três componentes próprios (seção 5).</td></tr>
+    <tr><td><b>AR.js</b> (location-based)</td><td>3.4.8</td><td>Biblioteca de RA para a web. Usamos o build <code>aframe-ar-new-location-only</code>: componentes <code>gps-new-camera</code> (posição da câmera pelo GPS), <code>gps-new-entity-place</code> (posição de cada prédio), <code>arjs-device-orientation-controls</code> (giro pelos sensores) e <code>arjs-webcam-texture</code> (vídeo da câmera ao fundo).</td></tr>
+    <tr><td><b>Leaflet</b></td><td>1.9</td><td>Mapa interativo da página inicial e escolha do ponto do modo simulado.</td></tr>
+    <tr><td><b>OpenStreetMap</b></td><td>API 0.6</td><td>Contornos dos prédios do campus, de onde calculamos as coordenadas de cada ponto. Também fornece os mapas de fundo do Leaflet.</td></tr>
+    <tr><td><b>Open-Meteo Elevation</b></td><td>—</td><td>Altitude do terreno (modelo Copernicus DEM, resolução de ~90 m) para a altura dos pinos.</td></tr>
+    <tr><td><b>WMM2025</b> (pygeomag)</td><td>2025</td><td>Modelo magnético mundial para calcular a declinação magnética em Jundiaí (−21,87°).</td></tr>
+    <tr><td><b>FBX2glTF</b></td><td>0.9.7</td><td>Conversão do pino do professor de FBX para GLB, formato que o A-Frame carrega.</td></tr>
+    <tr><td><b>Python 3</b></td><td>3.x</td><td>Scripts que geram os dados do app, o mapa esquemático e o pacote de entrega.</td></tr>
+    <tr><td><b>Netlify</b></td><td>—</td><td>Hospedagem estática com HTTPS (obrigatório: câmera e GPS só funcionam em páginas seguras).</td></tr>
+  </table>
+  <h3>Por que uma página web e não um app instalável</h3>
+  <p>Um app nativo (Unity com AR Foundation, por exemplo) exigiria gerar e instalar um APK, o que não funciona no iPhone sem conta de desenvolvedor. A página web abre igual nos dois sistemas a partir de um link. Isso também facilita a avaliação, porque o professor só precisa abrir o endereço. As bibliotecas ficam copiadas na pasta <code>vendor/</code> em vez de carregadas de CDNs, então o app não depende de servidores de terceiros para funcionar.</p>
+  <h3>Por que AR.js no modo location-based</h3>
+  <p>O AR.js tem três modos: por marcador, por imagem (NFT) e por localização. Só o último é <i>markerless</i> no sentido pedido: o conteúdo é ancorado em coordenadas geográficas. Prédios a dezenas ou centenas de metros também não seriam rastreados por técnicas de detecção de superfície (WebXR <i>hit-test</i>), que funcionam a poucos metros. Por isso GPS + bússola é a abordagem adequada.</p>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section class="secao">
+  <h2><span class="num">4</span>Estrutura do projeto</h2>
+<pre class="arvore">anchieta-geopin/
+├── index.html                  <span class="c">página inicial: apresentação, mapa, modo simulado, equipe</span>
+├── ra.html                     <span class="c">tela da câmera de realidade aumentada</span>
+├── css/estilo.css              <span class="c">estilos das duas páginas</span>
+├── js/
+│   ├── pontos.js               <span class="c">dados dos 6 pontos (GERADO por ferramentas/preparar_dados.py)</span>
+│   ├── geo.js                  <span class="c">distância, rumo, interpolação de altitude, fator Mercator</span>
+│   ├── inicio.js               <span class="c">mapa Leaflet, lista, tabela de distâncias, ponto simulado</span>
+│   ├── ra.js                   <span class="c">controle da tela de RA: permissões, câmera, painel, ajustes</span>
+│   └── componentes/            <span class="c">componentes A-Frame criados pelo grupo</span>
+│       ├── avisos.js           <span class="c">mensagens na tela + sistema "arjs" (traduz erros do AR.js)</span>
+│       ├── bussola-corrigida.js <span class="c">declinação magnética e bússola do iPhone</span>
+│       └── pino-predio.js      <span class="c">pino 3D + rótulo; sistema de rótulos sobrepostos</span>
+├── modelos/
+│   ├── map_pin.fbx             <span class="c">modelo original fornecido pelo professor</span>
+│   └── map_pin.glb             <span class="c">o mesmo modelo convertido (usado pelo app)</span>
+├── vendor/                     <span class="c">bibliotecas de terceiros (A-Frame, AR.js, Leaflet)</span>
+├── img/icone.svg               <span class="c">ícone do app</span>
+├── dados/pontos.json           <span class="c">dados completos + matriz de distâncias</span>
+├── ferramentas/
+│   ├── preparar_dados.py       <span class="c">gera dados/pontos.json e js/pontos.js</span>
+│   ├── gerar_mapa_svg.py       <span class="c">gera o mapa esquemático da documentação</span>
+│   ├── converter_pino.sh       <span class="c">converte map_pin.fbx para map_pin.glb</span>
+│   └── montar_entrega.py       <span class="c">gera o PDF, o .zip, o HTML de entrega e a pasta publicada</span>
+├── docs/
+│   ├── documentacao.html       <span class="c">fonte deste PDF</span>
+│   ├── roteiro-video.md        <span class="c">roteiro do vídeo</span>
+│   └── img/                    <span class="c">figuras da documentação</span>
+├── equipe.json                 <span class="c">nomes do grupo (preenchem a capa, o site e a entrega)</span>
+└── README.md</pre>
+  <p>A separação segue uma regra simples: o que é <b>dado</b> (coordenadas, altitudes, declinação) é gerado por script e nunca editado à mão; o que é <b>comportamento 3D</b> fica em componentes A-Frame reutilizáveis; e o que é <b>tela</b> (botões, painel, permissões) fica em <code>ra.js</code> e <code>inicio.js</code>.</p>
+  <p>O código do grupo soma cerca de {{LINHAS_CODIGO}} linhas (HTML, CSS, JavaScript e Python, sem contar as bibliotecas em <code>vendor/</code>).</p>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section class="secao">
+  <h2><span class="num">5</span>Arquitetura e fluxo de execução</h2>
+  <figure>
+    <svg viewBox="0 0 700 330" width="100%" font-family="Helvetica, Arial, sans-serif" font-size="11">
+      <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111827"/></marker></defs>
+      <g font-weight="700" font-size="11.5">
+        <rect x="10" y="20" width="150" height="56" rx="8" fill="#f1f0ea" stroke="#111827"/><text x="85" y="44" text-anchor="middle">Sensores do celular</text>
+        <text x="85" y="62" text-anchor="middle" font-weight="400" font-size="10">GPS · bússola · câmera</text>
+        <rect x="10" y="250" width="150" height="56" rx="8" fill="#f1f0ea" stroke="#111827"/><text x="85" y="274" text-anchor="middle">js/pontos.js</text>
+        <text x="85" y="292" text-anchor="middle" font-weight="400" font-size="10">6 prédios, relevo, declinação</text>
+        <rect x="220" y="10" width="220" height="140" rx="8" fill="#fff" stroke="#111827"/>
+        <text x="330" y="30" text-anchor="middle">AR.js (location-based)</text>
+        <rect x="235" y="42" width="190" height="22" rx="4" fill="#e0f2fe"/><text x="330" y="57" text-anchor="middle" font-weight="400">gps-new-camera</text>
+        <rect x="235" y="68" width="190" height="22" rx="4" fill="#e0f2fe"/><text x="330" y="83" text-anchor="middle" font-weight="400">arjs-device-orientation-controls</text>
+        <rect x="235" y="94" width="190" height="22" rx="4" fill="#e0f2fe"/><text x="330" y="109" text-anchor="middle" font-weight="400">gps-new-entity-place</text>
+        <rect x="235" y="120" width="190" height="22" rx="4" fill="#e0f2fe"/><text x="330" y="135" text-anchor="middle" font-weight="400">arjs-webcam-texture</text>
+        <rect x="220" y="170" width="220" height="140" rx="8" fill="#fff" stroke="#d7263d" stroke-width="1.5"/>
+        <text x="330" y="190" text-anchor="middle" fill="#d7263d">Componentes do grupo</text>
+        <rect x="235" y="202" width="190" height="22" rx="4" fill="#fde8eb"/><text x="330" y="217" text-anchor="middle" font-weight="400">bussola-corrigida</text>
+        <rect x="235" y="228" width="190" height="22" rx="4" fill="#fde8eb"/><text x="330" y="243" text-anchor="middle" font-weight="400">pino-predio (+ sistema de rótulos)</text>
+        <rect x="235" y="254" width="190" height="22" rx="4" fill="#fde8eb"/><text x="330" y="269" text-anchor="middle" font-weight="400">sistema arjs (avisos)</text>
+        <rect x="235" y="280" width="190" height="22" rx="4" fill="#fde8eb"/><text x="330" y="295" text-anchor="middle" font-weight="400">ra.js: painel, mira, ajustes</text>
+        <rect x="500" y="110" width="190" height="90" rx="8" fill="#111827"/><text x="595" y="140" text-anchor="middle" fill="#c6f655">A-Frame / three.js</text>
+        <text x="595" y="160" text-anchor="middle" fill="#fff" font-weight="400" font-size="10">desenha vídeo + pinos</text>
+        <text x="595" y="176" text-anchor="middle" fill="#fff" font-weight="400" font-size="10">+ rótulos a cada quadro</text>
+      </g>
+      <g stroke="#111827" stroke-width="1.3" fill="none" marker-end="url(#s)">
+        <path d="M160 48 L218 48"/><path d="M160 278 L218 240"/><path d="M440 80 L498 135"/><path d="M440 240 L498 175"/><path d="M330 150 L330 168"/>
+      </g>
+    </svg>
+    <figcaption>Figura 3 — Como as partes se conectam. Em azul, componentes da biblioteca AR.js; em vermelho, código do grupo.</figcaption>
+  </figure>
+  <h3>Passo a passo de uma sessão</h3>
+  <ol>
+    <li><b>Tela “Começar”.</b> O <code>ra.html</code> carrega as bibliotecas e mostra um botão. O toque é obrigatório: o iPhone só libera a bússola (<code>DeviceOrientationEvent.requestPermission()</code>) dentro de um gesto do usuário. Por isso a câmera do A-Frame só é criada depois do toque.</li>
+    <li><b>Montagem da câmera.</b> <code>ra.js</code> cria a entidade da câmera com <code>gps-new-camera</code>, <code>arjs-device-orientation-controls</code> e o nosso <code>bussola-corrigida</code>, e liga o vídeo com <code>arjs-webcam-texture</code>.</li>
+    <li><b>Primeira posição.</b> Quando o GPS responde com precisão melhor que 60 m, o AR.js define essa posição como a origem do mundo 3D e emite <code>gps-camera-update-position</code>. Nesse momento <code>ra.js</code> cria uma entidade para cada prédio, com <code>gps-new-entity-place</code> (posição) e <code>pino-predio</code> (pino, rótulo, altura).</li>
+    <li><b>Cada quadro (~60 vezes por segundo).</b> Os sensores giram a câmera virtual; <code>bussola-corrigida</code> corrige o norte; cada <code>pino-predio</code> recalcula altura, escala e giro; o sistema de rótulos resolve sobreposições; o painel atualiza a fita da bússola, a mira e o selo de GPS.</li>
+    <li><b>Quando o usuário anda.</b> A cada 2 m de deslocamento o AR.js move a câmera virtual; distâncias, alturas e o prédio na mira se atualizam sozinhos.</li>
+  </ol>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section class="secao">
+  <h2><span class="num">6</span>Levantamento dos dados geográficos</h2>
+  <h3>6.1 Coordenadas dos prédios</h3>
+  <p>As coordenadas não foram “clicadas” num mapa. Baixamos do OpenStreetMap os contornos (polígonos) dos prédios do campus e calculamos o <b>centroide de área</b> de cada polígono num plano local em metros. A média simples dos vértices seria puxada para os lados com mais detalhes: os prédios 1 a 4 têm formato de “H”, com muitos vértices concentrados nas reentrâncias.</p>
+  <div class="formula">C<sub>x</sub> = (1 / 6A) · Σ (x<sub>i</sub> + x<sub>i+1</sub>)(x<sub>i</sub>y<sub>i+1</sub> − x<sub>i+1</sub>y<sub>i</sub>), &nbsp; A = ½ · Σ (x<sub>i</sub>y<sub>i+1</sub> − x<sub>i+1</sub>y<sub>i</sub>)</div>
+  <table>
+    <tr><th>ID</th><th>Ponto</th><th>Way OSM</th><th class="n">Latitude</th><th class="n">Longitude</th><th class="n">Andares</th><th class="n">Terreno (m)</th></tr>
+    {{TABELA_PONTOS}}
+  </table>
+  <p>* Andares sem informação no OpenStreetMap, estimados pelo mapa do campus fornecido pelo professor.</p>
+  <h3>6.2 Relevo</h3>
+  <p>O campus fica numa encosta: o Prédio 4 está cerca de 52 m acima do Anfiteatro. Sem considerar isso, um pino a 250 m de distância apareceria uns 12° abaixo do prédio na tela. Pegamos a altitude de cada prédio e uma grade de 8 × 8 pontos sobre o campus na API de elevação da Open-Meteo. A grade é usada pelo app para estimar a altitude de quem está filmando (interpolação bilinear, seção 8.3).</p>
+  <h3>6.3 Declinação magnética</h3>
+  <p>A bússola do celular aponta para o norte <i>magnético</i>, e as coordenadas usam o norte <i>verdadeiro</i>. Em Jundiaí a diferença é grande: pelo modelo WMM2025, para o centro do campus em novembro de 2026, a declinação é de <b>−21,87°</b> (o norte magnético fica 21,87° a oeste do verdadeiro). A correção está na seção 8.2.</p>
+  <h3>6.4 Distâncias entre os pontos</h3>
+  <p>Distâncias calculadas pela fórmula de haversine (seção 8.5). O script <code>preparar_dados.py</code> para com erro se algum par ficar abaixo de 50 m.</p>
+  <table>{{TABELA_DIST}}</table>
+  <figure><img src="img/mapa-pontos.svg" style="max-height:105mm"><figcaption>Figura 4 — Os 6 pontos em escala, gerado por <code>ferramentas/gerar_mapa_svg.py</code>. Em verde, o ponto sugerido para a filmagem.</figcaption></figure>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section class="secao">
+  <h2><span class="num">7</span>O modelo 3D do pino</h2>
+  <p>O professor forneceu o marcador em <b>FBX</b>, formato da Autodesk que o A-Frame não lê. Convertemos para <b>GLB</b> (glTF binário, o formato padrão da web 3D) com a ferramenta FBX2glTF, sem alterar a geometria:</p>
+<pre>FBX2glTF --binary -i modelos/map_pin.fbx -o modelos/map_pin   <span class="c"># gera map_pin.glb (70 KB)</span></pre>
+  <table>
+    <tr><th>Característica</th><th>Valor</th><th>Consequência no app</th></tr>
+    <tr><td>Malha</td><td>1 malha, 1.588 vértices</td><td>Leve: 6 cópias não pesam no celular.</td></tr>
+    <tr><td>Dimensões (unidades do modelo)</td><td>0,54 × 0,66 × 0,12</td><td>O pino é achatado (12 cm de espessura para 66 cm de altura).</td></tr>
+    <tr><td>Ponta</td><td>y = −0,33</td><td>Deslocamos o modelo para cima para a ponta tocar o ponto marcado.</td></tr>
+    <tr><td>Material original</td><td>vermelho, metálico (0,4)</td><td>Sem mapa de ambiente, um material metálico fica escuro. Trocamos por vermelho fosco com leve brilho próprio.</td></tr>
+  </table>
+  <h3>Pino sempre de frente</h3>
+  <p>Por ser achatado, o pino visto de lado vira um traço fino. O componente <code>pino-predio</code> gira o pino em torno do eixo vertical, a cada quadro, para ficar de frente para a câmera (técnica chamada <i>billboard</i>). O pino também sobe e desce levemente (4% da altura), o que ajuda a perceber que ele é um objeto virtual sobre o vídeo.</p>
+<pre><span class="c">// pino-predio.js — giro para a câmera, só no eixo vertical</span>
+var giro = Math.atan2(dx, dz);            <span class="c">// dx, dz = câmera − pino</span>
+o3.rotation.y = giro;
+o3.position.y = -BASE_MODELO * s + flutua;  <span class="c">// ponta do pino no ponto marcado</span></pre>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section class="secao">
+  <h2><span class="num">8</span>Algoritmos de posicionamento</h2>
+  <h3>8.1 Do GPS para o mundo 3D</h3>
+  <p>O AR.js converte latitude e longitude em metros pela projeção <b>Web Mercator</b> (a mesma dos mapas da web), com x apontando para o leste e z para o sul. Usamos a opção <code>initialPositionAsOrigin</code>: a primeira posição do GPS vira o ponto (0, 0, 0). Sem ela, as coordenadas teriam milhões de metros e a precisão do WebGL (números de 32 bits) faria os pinos tremerem.</p>
+  <p>A Mercator preserva ângulos (os rumos ficam certos), mas estica as distâncias horizontais por um fator <i>k</i>:</p>
+  <div class="formula">k = 1 / cos(latitude) = 1 / cos(−23,214°) ≈ 1,088</div>
+  <p>Ou seja, no mundo 3D tudo fica 8,8% mais longe. Para manter os ângulos verticais corretos, multiplicamos também as alturas por <i>k</i> (função <code>fatorMercator</code> em <code>geo.js</code>).</p>
+
+  <h3>8.2 Orientação e correção da bússola</h3>
+  <p>O componente <code>arjs-device-orientation-controls</code> gira a câmera com os ângulos α (azimute), β e γ do sensor de orientação, e soma ao α um valor <code>alphaOffset</code>. O nosso componente <code>bussola-corrigida</code> calcula esse valor a cada quadro, de forma diferente em cada sistema:</p>
+  <ul>
+    <li><b>Android</b> (evento <code>deviceorientationabsolute</code>): α é medido a partir do norte magnético, no sentido anti-horário. Para referenciar ao norte verdadeiro, basta somar o oposto da declinação:
+      <div class="formula">alphaOffset = −D = +21,87°</div></li>
+    <li><b>iPhone</b> (evento <code>deviceorientation</code>): o α do Safari não aponta para norte nenhum; ele vale zero na posição em que o celular estava quando a página abriu. O Safari informa à parte o rumo da bússola, <code>webkitCompassHeading</code> (<i>H<sub>m</sub></i>, sentido horário). Calculamos o α que o sensor marcaria se fosse referenciado ao norte verdadeiro e a diferença para o α recebido:
+      <div class="formula">α<sub>ideal</sub> = 360° − (H<sub>m</sub> + D) &nbsp;&nbsp;⇒&nbsp;&nbsp; alphaOffset = α<sub>ideal</sub> − α</div>
+      Essa diferença é suavizada com uma média circular (8% de peso por leitura), para a bússola do iPhone não sacudir os pinos.</li>
+  </ul>
+  <p>Por último, soma-se o <b>ajuste fino manual</b> do usuário (−30° a +30°), que compensa interferências locais (estruturas metálicas, carros). O valor fica salvo no aparelho.</p>
+
+  <h3>8.3 Altura do pino</h3>
+  <p>A ponta do pino fica 2 m acima do telhado do prédio. A altura é calculada em relação aos olhos de quem filma:</p>
+  <div class="formula">y = k · [ (h<sub>terreno do prédio</sub> + n<sub>andares</sub> · 3,5 m + 2 m) − (h<sub>terreno do usuário</sub> + 1,5 m) ]</div>
+  <p>A altitude do GPS do celular costuma errar 10 a 30 m, então não a usamos. A altitude do usuário vem da grade de relevo do campus, por interpolação bilinear entre os quatro pontos da grade mais próximos (<code>altitudeEm</code> em <code>geo.js</code>).</p>
+
+  <h3>8.4 Tamanho do pino</h3>
+  <p>Um objeto de tamanho fixo ficaria enorme a 60 m e invisível a 300 m. O pino é escalado para ter sempre cerca de 5° de altura na tela, ou seja, uma altura de 9% da distância, com mínimo de 2,5 m:</p>
+  <div class="formula">altura = máx(2,5 m; 0,09 · distância) &nbsp;&nbsp; escala = altura / 0,664</div>
+
+  <h3>8.5 Distância e rumo</h3>
+  <p>A distância mostrada ao usuário é calculada pela fórmula de <b>haversine</b> sobre a esfera terrestre (R = 6.371.008,8 m), independente da projeção. O rumo de um prédio (ângulo a partir do norte verdadeiro, sentido horário) é dado por:</p>
+  <div class="formula">θ = atan2( sen Δλ · cos φ<sub>2</sub> , cos φ<sub>1</sub> · sen φ<sub>2</sub> − sen φ<sub>1</sub> · cos φ<sub>2</sub> · cos Δλ )</div>
+  <p>O rumo para onde a câmera aponta vem da direção de visão da câmera virtual no mundo 3D: θ<sub>câm</sub> = atan2(leste, norte).</p>
+
+  <h3>8.6 Rótulo, mira e prioridade</h3>
+  <p>O rótulo é desenhado num <code>&lt;canvas&gt;</code> do navegador e aplicado como textura num plano acima do pino. Optamos por isso em vez do texto 3D do A-Frame porque as fontes padrão do A-Frame não têm todos os caracteres acentuados (“Prédio”) e seriam baixadas de outro servidor. O texto do nome diminui sozinho até caber (“Prédio Administrativo”).</p>
+  <p>Um prédio está <b>na mira</b> quando a diferença entre o rumo da câmera e o rumo do prédio é de no máximo 9°; havendo mais de um, vale o de menor diferença.</p>
+  <p>Do ponto de filmagem, o Prédio Administrativo e o Prédio 2 ficam quase na mesma direção (313° e 316°) e os rótulos se cobriam. O <b>sistema de rótulos</b> resolve isso a cada quadro: projeta cada rótulo na tela, ordena por prioridade (o da mira primeiro, depois o mais próximo) e deixa translúcido (22% de opacidade) e atrás todo rótulo que encostar num de prioridade maior.</p>
+  <figure><img src="img/ra-sobreposicao.png" style="max-height:95mm"><figcaption>Figura 5 — Prédio 2 na mira; o rótulo do Prédio Administrativo, na mesma direção, fica translúcido atrás.</figcaption></figure>
+
+  <h3>8.7 Vídeo da câmera sem distorção</h3>
+  <p>O componente <code>arjs-webcam-texture</code> estica o vídeo (1280 × 720) até o formato da tela do celular. Isso deforma a imagem e altera o campo de visão, e os pinos se afastariam dos prédios à medida que se afastam do centro da tela. Corrigimos ajustando a textura como um <i>object-fit: cover</i>: o vídeo preenche a tela sem deformar e as sobras laterais são cortadas. O campo de visão vertical da câmera virtual foi fixado em 66°, próximo da câmera principal da maioria dos celulares usada na vertical.</p>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section class="secao">
+  <h2><span class="num">9</span>Interface do usuário</h2>
+  <figure><img src="img/inicio-desktop.png" style="max-height:95mm"><figcaption>Figura 6 — Página inicial (index.html).</figcaption></figure>
+  <p><b>Página inicial.</b> Explica o app, traz o mapa com os 6 pontos (Leaflet + OpenStreetMap), a lista com coordenadas, a tabela de distâncias e o modo simulado: um marcador “Você” que pode ser arrastado ou reposicionado com um toque no mapa.</p>
+  <div class="lado">
+    <figure><img src="img/ra-inicio.png"><figcaption>Figura 7 — Tela “Começar”.</figcaption></figure>
+    <figure><img src="img/ra-sem-alvo.png"><figcaption>Figura 8 — Nenhum prédio na mira.</figcaption></figure>
+    <figure><img src="img/ra-ajustes.png"><figcaption>Figura 9 — Ajustes da bússola.</figcaption></figure>
+  </div>
+  <p><b>Tela da câmera.</b> De cima para baixo: botão de voltar, <b>fita da bússola</b> (pontos cardeais a cada 45°, marcas a cada 15° e um chip por prédio; prédios fora do campo aparecem na borda com seta, e chips que se encostam vão para uma segunda linha ou se juntam), botão de ajustes, <b>selo de GPS</b> (verde até ±10 m, amarelo até ±25 m, vermelho acima), <b>mira</b> central e <b>cartão</b> inferior.</p>
+  <p><b>Mensagens.</b> Os erros do AR.js (GPS negado, câmera indisponível) chegam em inglês e, no build usado, viram janelas <code>alert()</code>. Registramos um sistema A-Frame chamado <code>arjs</code>, que o AR.js procura para exibir erros, e as mensagens aparecem traduzidas num aviso discreto na tela.</p>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section class="secao">
+  <h2><span class="num">10</span>Testes realizados</h2>
+  <h3>10.1 Testes automáticos no navegador (Chrome, modo simulado)</h3>
+  <p>Com o Chrome controlado por script (Playwright), abrimos o modo simulado no ponto de filmagem e giramos a câmera para rumos conhecidos, conferindo o prédio na mira, a distância e o rumo.</p>
+  <table>
+    <tr><th>Rumo da câmera</th><th>Prédio na mira</th><th class="n">Distância</th><th class="n">Rumo do prédio</th><th>Resultado</th></tr>
+    <tr><td>0° (N), 50°, 120°</td><td>nenhum</td><td class="n">—</td><td class="n">—</td><td>Correto (nenhum prédio nessas direções)</td></tr>
+    <tr><td>250°</td><td>Anfiteatro</td><td class="n">66 m</td><td class="n">242°</td><td>Correto</td></tr>
+    <tr><td>280°</td><td>Prédio 4</td><td class="n">298 m</td><td class="n">281°</td><td>Correto</td></tr>
+    <tr><td>300°</td><td>Prédio 3</td><td class="n">265 m</td><td class="n">297°</td><td>Correto</td></tr>
+    <tr><td>318°</td><td>Prédio 2</td><td class="n">342 m</td><td class="n">316°</td><td>Correto; rótulo do Administrativo atrás</td></tr>
+  </table>
+  <p>Os valores conferem com os calculados de forma independente em Python a partir de <code>dados/pontos.json</code>.</p>
+  <h3>10.2 Teste da correção da bússola</h3>
+  <p>Simulamos o celular (Android e iPhone) enviando eventos de orientação sintéticos com o aparelho em pé, para quatro rumos magnéticos, e comparamos o rumo que o app calculou com o esperado (rumo magnético + declinação).</p>
+  <table>
+    <tr><th class="n">Rumo magnético</th><th class="n">Esperado</th><th class="n">Android</th><th class="n">iPhone</th></tr>
+    <tr><td class="n">90°</td><td class="n">68,13°</td><td class="n">68,07°</td><td class="n">68,47°</td></tr>
+    <tr><td class="n">200°</td><td class="n">178,13°</td><td class="n">178,01°</td><td class="n">178,01°</td></tr>
+    <tr><td class="n">300°</td><td class="n">278,13°</td><td class="n">278,02°</td><td class="n">278,04°</td></tr>
+    <tr><td class="n">300° com ajuste +10°</td><td class="n">268,13°</td><td class="n">268,16°</td><td class="n">268,16°</td></tr>
+  </table>
+  <p>Erro máximo de 0,34° (efeito da suavização). O teste com 0° exato revelou um detalhe do AR.js: ele trata α = 0 como “sem leitura” e não aplica a correção. Sensores reais praticamente nunca entregam exatamente 0,000°, então o efeito é desprezível.</p>
+  <h3>10.3 Problemas encontrados e corrigidos durante os testes</h3>
+  <table>
+    <tr><th style="width:38%">Problema</th><th>Correção</th></tr>
+    <tr><td>No celular, o AR.js parava com <i>“THREEx is not defined”</i>.</td><td>O build A-Frame do AR.js usa o objeto global <code>THREEx</code> mas não o define. Incluímos o build <code>ar-threex-location-only.js</code> antes dele.</td></tr>
+    <tr><td>No modo simulado, o AR.js ligava o GPS real depois da posição simulada.</td><td>Desligamos o GPS assim que o componente <code>gps-new-camera</code> é criado, antes de ele começar a rodar.</td></tr>
+    <tr><td>Rótulos sobrepostos quando dois prédios ficam na mesma direção.</td><td>Sistema de prioridade de rótulos (seção 8.6).</td></tr>
+    <tr><td>Vídeo da câmera esticado.</td><td>Recorte tipo <i>cover</i> e campo de visão de 66° (seção 8.7).</td></tr>
+  </table>
+  <h3>10.4 Teste em campo</h3>
+  <p>{{TESTE_CAMPO}}</p>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section class="secao">
+  <h2><span class="num">11</span>Como executar, publicar e atualizar</h2>
+  <h3>Rodar no computador</h3>
+  <p>O app é estático (só HTML, CSS, JS e arquivos). Basta servir a pasta:</p>
+<pre>cd anchieta-geopin
+python3 -m http.server 8000      <span class="c"># abrir http://localhost:8000 (use o modo simulado)</span></pre>
+  <p>Câmera, GPS e bússola só funcionam em <b>HTTPS</b> (ou em <code>localhost</code>). Para testar no celular é preciso publicar o site.</p>
+  <h3>Publicar no Netlify</h3>
+  <ol>
+    <li>Rodar <code>python3 ferramentas/montar_entrega.py</code>. Ele gera a pasta <code>publicar/</code> com o site, o PDF e o .zip do projeto.</li>
+    <li>Entrar em <code>app.netlify.com/drop</code>, já logado na conta do grupo, e arrastar a pasta <code>publicar/</code>.</li>
+    <li>O Netlify devolve um endereço <code>https://….netlify.app</code>, que pode ser renomeado em <i>Site configuration</i>.</li>
+  </ol>
+  <h3>Atualizar os dados</h3>
+  <pre>python3 ferramentas/preparar_dados.py   <span class="c"># recalcula pontos.js e verifica os 50 m</span>
+python3 ferramentas/gerar_mapa_svg.py   <span class="c"># redesenha a figura do mapa</span>
+python3 ferramentas/montar_entrega.py   <span class="c"># refaz PDF, .zip, HTML de entrega e pasta publicar/</span></pre>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section class="secao">
+  <h2><span class="num">12</span>Limitações e possíveis melhorias</h2>
+  <ul>
+    <li><b>Precisão do GPS.</b> Em celulares comuns o erro é de 3 a 15 m. Para um prédio a 60 m, 10 m de erro lateral desviam o pino em até ~10°. Quanto mais longe o prédio, menor o efeito.</li>
+    <li><b>Bússola.</b> O magnetômetro sofre interferência de metais e eletrônicos e pode errar 5° a 15°. O ajuste fino manual compensa, mas precisa ser feito pelo usuário.</li>
+    <li><b>Oclusão.</b> O app não sabe o que está na frente do prédio: um pino aparece mesmo se outro prédio ou uma árvore esconder o alvo. Uma melhoria seria usar os contornos do OpenStreetMap como “máscara” invisível.</li>
+    <li><b>Relevo aproximado.</b> A grade de altitude tem resolução de ~90 m. Um levantamento topográfico do campus deixaria a altura dos pinos mais exata.</li>
+    <li><b>Campo de visão.</b> Usamos 66° como média. Cada modelo de celular tem uma câmera diferente; um ajuste de campo de visão nas configurações resolveria casos extremos.</li>
+    <li><b>Orientação.</b> O app foi pensado para o celular em pé (retrato).</li>
+  </ul>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<section class="secao">
+  <h2><span class="num">13</span>Referências</h2>
+  <ul>
+    <li>AR.js — Augmented Reality on the Web. Documentação do modo location-based. github.com/AR-js-org/AR.js</li>
+    <li>A-Frame — A web framework for building 3D/AR/VR experiences. aframe.io/docs/1.6.0</li>
+    <li>three.js — documentação de WebGLRenderer, CanvasTexture e Object3D. threejs.org/docs</li>
+    <li>OpenStreetMap — dados de mapa © colaboradores do OpenStreetMap, licença ODbL. openstreetmap.org/copyright</li>
+    <li>Open-Meteo — Elevation API (Copernicus DEM GLO-90). open-meteo.com/en/docs/elevation-api</li>
+    <li>NOAA/NGA — World Magnetic Model 2025 (WMM2025). ncei.noaa.gov/products/world-magnetic-model</li>
+    <li>W3C — DeviceOrientation Event Specification. w3.org/TR/orientation-event</li>
+    <li>Apple — Safari: <code>webkitCompassHeading</code> e <code>DeviceOrientationEvent.requestPermission()</code>. developer.apple.com</li>
+    <li>Leaflet — biblioteca de mapas interativos. leafletjs.com</li>
+    <li>Facebook Incubator — FBX2glTF. github.com/facebookincubator/FBX2glTF</li>
+    <li>Movable Type Scripts — fórmulas de distância e rumo entre coordenadas. movable-type.co.uk/scripts/latlong.html</li>
+  </ul>
+</section>
+
+</body>
+</html>
